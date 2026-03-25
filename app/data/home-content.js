@@ -34,6 +34,30 @@ export const heroStats = [
   },
 ];
 
+export const trustStats = [
+  {
+    value: 99.9,
+    decimals: 1,
+    suffix: '%',
+    label: 'Uptime',
+  },
+  {
+    value: 24,
+    suffix: '/7',
+    label: 'Monitoring & Support',
+  },
+  {
+    value: 15,
+    suffix: '+',
+    label: 'Enterprise Clients',
+  },
+  {
+    value: 10,
+    suffix: '+',
+    label: 'Years Experience',
+  },
+];
+
 export const operationalChallenges = [
   'Fragmented infrastructure teams and overlapping tooling',
   'Security blind spots between cloud, identity, and endpoint layers',
