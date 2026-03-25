@@ -76,11 +76,16 @@ export default function HomePage() {
         </a>
 
         <nav className="site-nav" aria-label="Primary">
-          <a href="#solutions">Solutions</a>
-          <a href="#platform">Platform</a>
-          <a href="#proof">Proof</a>
+          <div className="site-nav-links">
+            <a href="#solutions">Solutions</a>
+            <a href="#platform">Platform</a>
+            <a href="#proof">Proof</a>
+          </div>
           <a href="#contact" className="button button-nav">
-            Get Enterprise Consultation
+            <span className="nav-cta-label nav-cta-label-desktop">
+              Get Enterprise Consultation
+            </span>
+            <span className="nav-cta-label nav-cta-label-mobile">Consultation</span>
           </a>
         </nav>
       </header>
@@ -183,7 +188,7 @@ export default function HomePage() {
           <div className="trusted-band-head">
             <div>
               <p className="eyebrow">Trusted by enterprises</p>
-              <h2>Credibility that looks enterprise before the first conversation.</h2>
+              <h2>Trusted by enterprises running critical systems and complex environments.</h2>
             </div>
             <p>
               Built for regulated, distributed, and always-on environments where
@@ -264,8 +269,8 @@ export default function HomePage() {
           <Reveal>
             <SectionIntro
               eyebrow="Solutions"
-              title="Outcome-driven services, presented with a product-grade experience."
-              description="Each solution is structured to feel clear, premium, and scalable, so buyers instantly understand value and operators know what changes."
+              title="Cloud, cybersecurity, and infrastructure services built for measurable outcomes."
+              description="From architecture to managed operations, every engagement is designed to improve resilience, visibility, security posture, and operational control."
             />
           </Reveal>
 
@@ -285,7 +290,7 @@ export default function HomePage() {
             <SectionIntro
               eyebrow="Platform Dashboard"
               title="A premium command center for performance, uptime, and security posture."
-              description="This dashboard section gives the site a true SaaS feel: live telemetry, security alerts, system health, and executive-ready status in one polished UI."
+              description="A unified view of performance, uptime, security alerts, and system health for teams managing business-critical operations."
             />
           </Reveal>
 
@@ -405,21 +410,21 @@ export default function HomePage() {
 
             <Reveal className="platform-aside" delay={140} threshold={0.08}>
               <article className="glass-card platform-note">
-                <span className="badge">Why it matters</span>
-                <h3>Make the service feel like a product, not a generic IT vendor pitch.</h3>
+                <span className="badge">Operational clarity</span>
+                <h3>Give teams one clear view of performance, risk, and system health.</h3>
                 <p>
-                  The dashboard turns abstract enterprise services into something
-                  buyers can visualize immediately: telemetry, stability,
-                  governance, and operational confidence.
+                  From daily monitoring to executive reporting, the platform helps
+                  teams understand what is happening, what changed, and where
+                  action is needed most.
                 </p>
               </article>
 
               <article className="glass-card platform-note">
-                <span className="badge">What buyers see</span>
+                <span className="badge">At a glance</span>
                 <ul className="bullet-list compact-list">
-                  <li>Performance graphs that imply scale and control</li>
-                  <li>Security alerts that show response maturity</li>
-                  <li>System status cards that build trust in reliability</li>
+                  <li>Performance and uptime trends across critical workloads</li>
+                  <li>Security alerts with clear remediation status</li>
+                  <li>System health indicators for daily operational readiness</li>
                 </ul>
               </article>
 
@@ -435,7 +440,7 @@ export default function HomePage() {
             <SectionIntro
               eyebrow="Industries"
               title="Built for sectors where downtime, risk, and compliance have real cost."
-              description="The updated layout turns industries into a clearer enterprise buying signal with tighter copy and more premium card presentation."
+              description="Aligned to industries where resilience, security, and governance shape every technology decision."
             />
           </Reveal>
 
@@ -460,7 +465,7 @@ export default function HomePage() {
             <SectionIntro
               eyebrow="Proof"
               title="Trust is earned through uptime, responsiveness, and calm execution."
-              description="The proof section now combines measurable trust signals with a cleaner enterprise case-study layout to improve conversion and confidence."
+              description="Measured outcomes, disciplined operations, and delivery experience across business-critical environments."
             />
           </Reveal>
 
@@ -482,7 +487,7 @@ export default function HomePage() {
 
             <Reveal as="article" className="case-study glass-card" delay={140}>
               <div className="case-study-head">
-                <span className="badge">Representative engagement</span>
+                <span className="badge">Case study snapshot</span>
                 <h3>Financial services modernization with security-led operations.</h3>
                 <p>
                   SSG NetQ replaced reactive firefighting with a controlled
@@ -521,8 +526,8 @@ export default function HomePage() {
           <Reveal>
             <SectionIntro
               eyebrow="Why SSG NetQ"
-              title="Enterprise buyers should feel depth, discipline, and accountability in every section."
-              description="These differentiators reinforce the premium positioning and make the website feel closer to a mature SaaS company than a generic services brochure."
+              title="Built for enterprises that need depth, discipline, and accountability."
+              description="SSG NetQ brings architecture, cybersecurity, and managed operations together so leadership teams can rely on one accountable operating partner."
             />
           </Reveal>
 
@@ -547,9 +552,8 @@ export default function HomePage() {
             <p className="eyebrow">Closing CTA</p>
             <h2>Design the enterprise operating layer your business can trust under pressure.</h2>
             <p>
-              Use this close to turn interest into action with stronger
-              enterprise language, clearer trust signals, and premium CTA
-              treatments that feel consultation-ready.
+              Speak with SSG NetQ to design a secure, scalable operating model
+              for your cloud, cybersecurity, and infrastructure priorities.
             </p>
             <div className="cta-points">
               <span>Cloud architecture</span>

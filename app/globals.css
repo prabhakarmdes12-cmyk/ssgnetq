@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
   --bg: #0b0f19;
@@ -21,9 +19,9 @@
   --radius-xl: 2rem;
   --radius-lg: 1.5rem;
   --radius-md: 1.1rem;
-  --font-body: 'Manrope', sans-serif;
-  --font-display: 'IBM Plex Sans', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-display: var(--font-plex-sans), sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
   scroll-behavior: smooth;
 }
 
@@ -232,7 +230,14 @@ img {
   flex-wrap: wrap;
 }
 
-.site-nav a {
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.site-nav-links a {
   color: rgba(226, 232, 240, 0.7);
   font-size: 0.94rem;
   transition:
@@ -240,9 +245,13 @@ img {
     transform 180ms ease;
 }
 
-.site-nav a:not(.button-nav):hover {
+.site-nav-links a:hover {
   color: var(--text);
   transform: translateY(-1px);
+}
+
+.nav-cta-label-mobile {
+  display: none;
 }
 
 .button {
@@ -377,6 +386,11 @@ main > section {
   width: min(100%, 1380px);
   margin: 0 auto;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+main > section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 960px;
 }
 
 .section-anchor {
@@ -1656,14 +1670,65 @@ p {
 
 @media (max-width: 760px) {
   .site-header {
-    align-items: flex-start;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: center;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    padding-inline: 1rem;
+    background: rgba(7, 11, 19, 0.94);
+    backdrop-filter: none;
   }
 
   .site-nav {
     width: 100%;
-    gap: 0.8rem 1rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .site-nav-links {
+    min-width: 0;
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
+    overflow-x: auto;
+    padding-bottom: 0.1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav-links a {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    background: rgba(15, 23, 42, 0.72);
+    font-size: 0.78rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .button-nav {
+    min-height: 2.55rem;
+    padding-inline: 0.9rem;
+    font-size: 0.78rem;
+    flex: 0 0 auto;
+    box-shadow: none;
+  }
+
+  .nav-cta-label-desktop {
+    display: none;
+  }
+
+  .nav-cta-label-mobile {
+    display: inline;
   }
 
   main {
@@ -1673,6 +1738,26 @@ p {
 
   .hero {
     gap: 1.6rem;
+  }
+
+  .gradient-ribbon,
+  .grid-overlay,
+  .aurora-secondary {
+    display: none;
+  }
+
+  .aurora-primary {
+    filter: blur(20px);
+    animation-duration: 22s, 34s;
+  }
+
+  .hero-stage,
+  .dashboard-shell,
+  .trusted-band,
+  .section-surface,
+  .cta,
+  .site-header {
+    box-shadow: 0 16px 36px rgba(2, 6, 23, 0.2);
   }
 
   .hero-stat-grid,
@@ -1750,14 +1835,18 @@ p {
     max-width: none;
   }
 
-  .button,
-  .button-nav {
-    width: 100%;
-  }
-
   .hero-actions,
   .cta-actions {
     width: 100%;
+  }
+
+  .hero-actions .button,
+  .cta-actions .button {
+    width: 100%;
+  }
+
+  .site-header .button-nav {
+    width: auto;
   }
 
   .brand-logo-wrap {
@@ -1766,8 +1855,33 @@ p {
   }
 
   .brand-lockup-compact .brand-logo-wrap {
-    width: 8rem;
-    height: 3.25rem;
+    width: 7.2rem;
+    height: 2.85rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .button::before,
+  .button::after,
+  .interactive-card::after,
+  .logo-card::after,
+  .trust-metric-card::after,
+  .hero-stat-card::after,
+  .proof-metric-card::after,
+  .dashboard-stat-card::after,
+  .status-card::after {
+    display: none;
+  }
+
+  .button:hover,
+  .interactive-card:hover,
+  .logo-card:hover,
+  .trust-metric-card:hover,
+  .hero-stat-card:hover,
+  .proof-metric-card:hover,
+  .dashboard-stat-card:hover,
+  .status-card:hover {
+    transform: none;
   }
 }
 
