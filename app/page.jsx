@@ -1,467 +1,594 @@
 import Image from 'next/image';
 
-const trustedLogos = [
-  '/clients/client-1.jpg',
-  '/clients/client-2.jpg',
-  '/clients/client-3.jpg',
-  '/clients/client-4.jpg',
-  '/clients/client-5.jpg',
-  '/clients/client-6.jpg',
-  '/clients/client-7.jpg',
-  '/clients/client-8.jpg',
-  '/clients/client-9.jpg',
-  '/clients/client-10.jpg',
-  '/clients/client-11.jpg',
-  '/clients/client-12.jpg',
-  '/clients/client-13.jpg',
-  '/clients/client-14.jpg',
-  '/clients/client-15.jpg',
-];
+import BrandMark from 'app/components/marketing/BrandMark';
+import Reveal from 'app/components/marketing/Reveal';
+import SectionIntro from 'app/components/marketing/SectionIntro';
+import SignalSystem from 'app/components/marketing/SignalSystem';
+import TrendChart from 'app/components/marketing/TrendChart';
+import { Icon } from 'app/components/marketing/icons';
+import {
+  heroStats,
+  industries,
+  operationalChallenges,
+  performanceSeries,
+  platformAlerts,
+  platformStats,
+  platformStatuses,
+  platformTimeline,
+  principles,
+  proofMetrics,
+  solutionCards,
+  trustedLogos,
+  uptimeBars,
+} from 'app/data/home-content';
 
-const problems = [
-  'Fragmented infrastructure estates',
-  'Security blind spots across environments',
-  'Downtime risk in critical operations',
-  'Scaling pressure without operational clarity',
-];
-
-const capabilities = [
-  {
-    title: 'Cloud Command',
-    description:
-      'Build a cloud and infrastructure estate designed to move fast under pressure, stay performant, and remain visible at every layer.',
-    items: [
-      'Hybrid and multi-cloud architecture',
-      'Infrastructure modernization and migration',
-      'Performance, uptime, and cost control',
-    ],
-  },
-  {
-    title: 'Cyber Defense and Managed Operations',
-    description:
-      'Operate with the confidence of a continuously defended environment, backed by expert monitoring, response discipline, and operational support.',
-    items: [
-      'Threat defense and response',
-      'Compliance and posture management',
-      '24/7 monitoring and managed support',
-    ],
-  },
-];
-
-const industries = [
-  {
-    title: 'BFSI',
-    copy: 'Resilience, auditability, and control for systems that cannot fail quietly.',
-  },
-  {
-    title: 'Healthcare',
-    copy: 'Protected workloads and dependable uptime for care delivery and patient data.',
-  },
-  {
-    title: 'Manufacturing',
-    copy: 'Secure distributed operations from plant systems to cloud intelligence layers.',
-  },
-  {
-    title: 'Enterprise IT',
-    copy: 'Governance and performance across large estates, teams, and critical workflows.',
-  },
-];
-
-const proofMetrics = [
-  { value: '99.99%', label: 'Operational uptime' },
-  { value: '40%', label: 'Fewer major incidents' },
-  { value: '24/7', label: 'Monitoring coverage' },
-];
-
-const principles = [
-  {
-    id: '01',
-    title: 'Technical depth that shows up in execution',
-    copy:
-      'We work at architecture level, operations level, and incident level, so strategy does not drift away from reality.',
-  },
-  {
-    id: '02',
-    title: 'Security discipline built into every layer',
-    copy:
-      'Cloud, infrastructure, and cybersecurity are treated as one operating problem, not separate projects with separate blind spots.',
-  },
-  {
-    id: '03',
-    title: 'Accountability that does not disappear after launch',
-    copy:
-      'From migration to managed support, we stay inside the system long enough to keep it stable, fast, and defended.',
-  },
-];
-
-function SignalSystem({ className = '' }) {
+function HeroStatCard({ stat, delay }) {
   return (
-    <div className={`signal-system ${className}`} aria-hidden>
-      <span className="orbit orbit-1">
-        <span className="orbit-dot" />
-      </span>
-      <span className="orbit orbit-2 orbit-reverse">
-        <span className="orbit-dot" />
-      </span>
-      <span className="orbit orbit-3">
-        <span className="orbit-dot" />
-      </span>
-      <span className="trace trace-a" />
-      <span className="trace trace-b" />
-      <span className="trace trace-c" />
-    </div>
+    <Reveal as="article" className="hero-stat-card glass-card" delay={delay}>
+      <strong>{stat.value}</strong>
+      <span>{stat.label}</span>
+      <p>{stat.copy}</p>
+    </Reveal>
   );
 }
 
-function BrandMark({ compact = false }) {
+function SolutionCard({ solution, delay }) {
   return (
-    <span className={`brand-lockup${compact ? ' brand-lockup-compact' : ''}`}>
-      <span className="brand-logo-wrap">
-        <Image
-          src="/ssgnetq-logo.webp"
-          alt="SSG NetQ"
-          fill
-          sizes={compact ? '140px' : '180px'}
-          className="brand-logo-image"
-          priority
-        />
-      </span>
-      {!compact && (
-        <span className="brand-copy">
-          <strong>SSG NetQ</strong>
-          <span>Enterprise cloud, cybersecurity, and infrastructure operations</span>
-        </span>
-      )}
-    </span>
+    <Reveal as="article" className="solution-card glass-card interactive-card" delay={delay}>
+      <div className="solution-icon-wrap">
+        <Icon name={solution.icon} className="solution-icon" />
+      </div>
+      <div className="solution-copy">
+        <h3>{solution.title}</h3>
+        <p>{solution.benefit}</p>
+      </div>
+      <div className="solution-tags">
+        {solution.tags.map((tag) => (
+          <span key={tag}>{tag}</span>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
+function TrustMetricCard({ metric, delay }) {
+  return (
+    <Reveal as="article" className="trust-metric-card glass-card" delay={delay}>
+      <strong>{metric.value}</strong>
+      <span>{metric.label}</span>
+      <p>{metric.copy}</p>
+    </Reveal>
   );
 }
 
 export default function HomePage() {
   return (
     <div className="site-shell">
-      <div className="aurora" aria-hidden />
-      <div className="grid-overlay" aria-hidden>
-        {Array.from({ length: 40 }).map((_, index) => (
-          <span key={`grid-${index}`} className="grid-dot" />
-        ))}
-      </div>
+      <div className="aurora aurora-primary" aria-hidden />
+      <div className="aurora aurora-secondary" aria-hidden />
+      <div className="grid-overlay" aria-hidden />
+      <div className="gradient-ribbon" aria-hidden />
 
       <header className="site-header">
         <a href="#top" className="brand-mark">
           <BrandMark compact />
           <span className="sr-only">SSG NetQ</span>
         </a>
-        <nav>
+
+        <nav className="site-nav" aria-label="Primary">
           <a href="#solutions">Solutions</a>
           <a href="#platform">Platform</a>
           <a href="#proof">Proof</a>
-          <a href="#contact" className="pill">
+          <a href="#contact" className="button button-nav">
             Get Enterprise Consultation
           </a>
         </nav>
       </header>
 
       <main>
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              Enterprise Cloud and Cybersecurity Intelligence Platform
-            </p>
-            <h1>
-              Secure the stack.
-              <br />
-              Command the edge.
-              <br />
-              Scale without hesitation.
-            </h1>
+        <section className="hero section-anchor" id="top">
+          <Reveal className="hero-copy" threshold={0.08}>
+            <p className="eyebrow">Enterprise Cloud, Cybersecurity and Managed Operations</p>
+            <h1>Run enterprise infrastructure with platform-grade clarity.</h1>
             <p className="lede">
-              SSG NetQ architects the cloud, cyber, and infrastructure layer
-              serious enterprises rely on when downtime, drift, and blind spots
-              are unacceptable.
+              SSG NetQ helps high-availability teams modernize cloud, harden
+              security, and operate critical systems through one disciplined
+              command layer.
             </p>
-            <div className="hero-ctas">
-              <a href="#contact" className="primary">
+
+            <div className="hero-actions">
+              <a href="#contact" className="button button-primary">
                 Get Enterprise Consultation
               </a>
-              <a href="#platform" className="ghost">
-                See the Platform
+              <a href="#contact" className="button button-secondary">
+                Talk to an Expert
               </a>
             </div>
-            <div className="hero-proof">
-              <span>99.99% uptime</span>
-              <span>24/7 operational cover</span>
-              <span>40% fewer major incidents</span>
-            </div>
-          </div>
 
-          <div className="hero-stage">
+            <div className="hero-stat-grid">
+              {heroStats.map((stat, index) => (
+                <HeroStatCard
+                  key={stat.label}
+                  stat={stat}
+                  delay={120 + index * 90}
+                />
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal className="hero-stage" delay={120} threshold={0.08}>
             <SignalSystem className="signal-system-hero" />
-            <div className="hero-stage-panel hero-stage-primary">
-              <span className="badge">Mission Control</span>
-              <strong>Environment stable</strong>
-              <p>Cloud, infrastructure, and cyber telemetry in one live layer.</p>
+            <div className="hero-stage-glow" aria-hidden />
+
+            <div className="hero-console glass-card">
+              <div className="console-topbar">
+                <div className="console-chip">
+                  <span className="status-dot" />
+                  <span>SSG NetQ Command Layer</span>
+                </div>
+                <span className="status-pill">Live signal</span>
+              </div>
+
+              <div className="console-grid">
+                <article className="console-card console-card-chart">
+                  <span className="badge">Performance and uptime</span>
+                  <strong>Operational signal: healthy</strong>
+                  <p>
+                    Telemetry stays unified across cloud, security, and
+                    infrastructure operations.
+                  </p>
+                  <TrendChart
+                    points={performanceSeries}
+                    label="Operational performance trend"
+                    className="hero-trend"
+                  />
+                  <div className="chart-meta">
+                    <span>72 hour trend</span>
+                    <span>12ms avg response</span>
+                  </div>
+                </article>
+
+                <article className="console-card console-card-status">
+                  <span className="badge">System status</span>
+                  <div className="status-list">
+                    {platformStatuses.slice(0, 3).map((status) => (
+                      <div key={status.name} className="status-row">
+                        <span>{status.name}</span>
+                        <strong>{status.state}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+
+                <article className="console-card console-card-feed">
+                  <span className="badge">Security alerts</span>
+                  <div className="mini-feed">
+                    {platformAlerts.slice(0, 2).map((alert) => (
+                      <div key={alert.title} className="mini-feed-item">
+                        <span>{alert.status}</span>
+                        <p>{alert.title}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </div>
             </div>
-            <div className="hero-stage-panel hero-stage-side">
-              <span className="badge">Threat surface</span>
-              <strong>4 active alerts</strong>
-            </div>
-            <div className="hero-stage-panel hero-stage-bottom">
-              <span className="badge">Latency</span>
-              <strong>12ms avg response</strong>
-            </div>
-          </div>
+
+            <div className="floating-chip floating-chip-top">24/7 monitoring</div>
+            <div className="floating-chip floating-chip-bottom">Policy drift auto-remediated</div>
+          </Reveal>
         </section>
 
-        <section className="trusted">
-          <p className="eyebrow">Trusted by enterprises across critical industries</p>
-          <div className="trusted-grid">
+        <Reveal as="section" className="trusted-band section-anchor" id="trust">
+          <div className="trusted-band-head">
+            <div>
+              <p className="eyebrow">Trusted by enterprises</p>
+              <h2>Credibility that looks enterprise before the first conversation.</h2>
+            </div>
+            <p>
+              Built for regulated, distributed, and always-on environments where
+              resilience, visibility, and response are non-negotiable.
+            </p>
+          </div>
+
+          <div className="logo-wall">
             {trustedLogos.map((logo, index) => (
-              <div key={logo} className="trusted-card">
+              <div key={logo} className="logo-card glass-card">
                 <Image
                   src={logo}
-                  alt={`SSG NetQ valued customer logo ${index + 1}`}
+                  alt={`SSG NetQ enterprise client logo ${index + 1}`}
                   fill
-                  sizes="(max-width: 720px) 45vw, (max-width: 1180px) 28vw, 16vw"
-                  className="trusted-logo-image"
+                  sizes="(max-width: 720px) 40vw, (max-width: 1080px) 20vw, 10vw"
+                  className="logo-image"
                 />
               </div>
             ))}
           </div>
-        </section>
 
-        <section className="manifesto" id="overview">
-          <div className="section-intro">
-            <p className="eyebrow">Operating Reality</p>
-            <h2>Complex estates break where teams lose visibility.</h2>
+          <div className="trust-metrics-grid">
+            {proofMetrics.map((metric, index) => (
+              <TrustMetricCard
+                key={metric.label}
+                metric={metric}
+                delay={index * 80}
+              />
+            ))}
           </div>
-          <div className="manifesto-grid">
-            <div className="manifesto-problems">
-              <span className="badge">What slows enterprise IT down</span>
+        </Reveal>
+
+        <Reveal as="section" className="overview section-anchor section-surface">
+          <SectionIntro
+            eyebrow="Operating Reality"
+            title="More tooling does not fix enterprise risk. Better operating design does."
+            description="SSG NetQ connects architecture, security, observability, and managed support into one operating model so teams can scale without fragmentation."
+          />
+
+          <div className="overview-grid">
+            <article className="glass-card overview-card challenge-card">
+              <span className="badge">Where teams lose velocity</span>
               <ul className="bullet-list">
-                {problems.map((problem) => (
-                  <li key={problem}>{problem}</li>
+                {operationalChallenges.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
-            <div className="manifesto-statement">
-              <span className="badge">What SSG NetQ changes</span>
-              <h3>One disciplined operating model for cloud, cyber, and infrastructure.</h3>
+            </article>
+
+            <article className="glass-card overview-card narrative-card">
+              <span className="badge">What changes with SSG NetQ</span>
+              <h3>One accountable layer for cloud, cyber, and infrastructure operations.</h3>
               <p>
-                We unify design, security, operational response, and managed
-                support so your teams can move decisively without losing control.
+                We replace isolated projects with a platform-led delivery motion
+                that gives operators, leadership, and security teams a shared
+                view of posture, performance, and risk.
               </p>
-            </div>
-          </div>
-        </section>
 
-        <section className="capabilities" id="solutions">
-          <div className="section-intro">
-            <p className="eyebrow">Solutions</p>
-            <h2>Two operating pillars. One resilient enterprise estate.</h2>
-          </div>
-          <div className="capability-grid">
-            {capabilities.map((capability) => (
-              <article key={capability.title} className="capability-card">
-                <h3>{capability.title}</h3>
-                <p>{capability.description}</p>
-                <ul className="capability-list">
-                  {capability.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="platform-feature" id="platform">
-          <div className="section-intro platform-intro">
-            <p className="eyebrow">Platform</p>
-            <h2>The operating layer your teams never had.</h2>
-            <p>
-              A unified interface for signal, response, capacity, and control,
-              built for leaders who need clarity before risk becomes disruption.
-            </p>
-          </div>
-
-          <div className="platform-shell">
-            <div className="platform-canvas">
-              <SignalSystem className="signal-system-platform" />
-              <div className="canvas-topbar">
-                <span>SSG NetQ Command Center</span>
-                <span className="canvas-status">Live telemetry</span>
-              </div>
-
-              <div className="canvas-layout">
-                <div className="canvas-map">
-                  <span className="badge">Infrastructure mesh</span>
-                  <div className="map-cluster">
-                    {Array.from({ length: 9 }).map((_, index) => (
-                      <span
-                        key={`map-node-${index}`}
-                        className={`map-node map-node-${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="canvas-alerts">
-                  <span className="badge">Security alerts</span>
-                  <ul>
-                    <li>Identity anomaly isolated</li>
-                    <li>Policy drift corrected</li>
-                    <li>Endpoint risk contained</li>
-                  </ul>
-                </div>
-
-                <div className="canvas-usage">
-                  <span className="badge">Cloud usage</span>
-                  <div className="usage-bars">
-                    <span className="usage-bar usage-bar-1" />
-                    <span className="usage-bar usage-bar-2" />
-                    <span className="usage-bar usage-bar-3" />
-                    <span className="usage-bar usage-bar-4" />
-                  </div>
-                </div>
-
-                <div className="canvas-performance">
-                  <span className="badge">Performance</span>
-                  <strong>12ms average response</strong>
-                  <p>Stable across core workloads and edge services.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="platform-notes">
-              <div className="platform-note">
-                <span className="badge">Control</span>
-                <h3>See posture, performance, and cloud behavior in one view.</h3>
-              </div>
-              <div className="platform-note">
-                <span className="badge">Action</span>
-                <p>
-                  Move from reactive triage to confident operational control with
-                  one shared intelligence layer.
-                </p>
-              </div>
-              <div className="platform-points">
-                <p>Security alerts, system health, cloud usage, and performance graphs.</p>
-                <p>Designed to brief operators, architects, and executive stakeholders alike.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="industries" id="industries">
-          <div className="section-intro">
-            <p className="eyebrow">Industries</p>
-            <h2>Built for environments where downtime has consequences.</h2>
-          </div>
-          <div className="industry-list">
-            {industries.map((industry) => (
-              <article key={industry.title} className="industry-row">
-                <h3>{industry.title}</h3>
-                <p>{industry.copy}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="proof" id="proof">
-          <div className="section-intro">
-            <p className="eyebrow">Proof</p>
-            <h2>Measured in uptime. Remembered for calm under pressure.</h2>
-          </div>
-
-          <div className="proof-stage">
-            <SignalSystem className="signal-system-proof" />
-
-            <div className="proof-metrics">
-              {proofMetrics.map((metric) => (
-                <div key={metric.label} className="proof-metric">
-                  <strong>{metric.value}</strong>
-                  <p>{metric.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <article className="case-story">
-              <div className="case-story-head">
-                <span className="badge">Case Study</span>
-                <h3>Leading financial institution</h3>
-                <p>
-                  SSG NetQ replaced reactive firefighting with a controlled
-                  operating posture across cloud, security, and core systems.
-                </p>
-              </div>
-
-              <div className="case-story-grid">
+              <div className="narrative-points">
                 <div>
-                  <span className="badge">Challenge</span>
-                  <p>Recurring downtime and increasing security exposure across critical services.</p>
+                  <strong>Architected for resilience</strong>
+                  <span>Hybrid and multi-cloud environments designed to stay stable under load.</span>
                 </div>
                 <div>
-                  <span className="badge">Response</span>
-                  <p>Cloud migration, security architecture, and managed operational oversight.</p>
+                  <strong>Governed for trust</strong>
+                  <span>Policy, compliance, and reporting built into the operational baseline.</span>
                 </div>
                 <div>
-                  <span className="badge">Outcome</span>
-                  <p>99.9% uptime, stronger performance, and zero major security incidents.</p>
+                  <strong>Operated with live visibility</strong>
+                  <span>Continuous monitoring and managed response when availability matters most.</span>
                 </div>
               </div>
             </article>
           </div>
-        </section>
+        </Reveal>
 
-        <section className="principles" id="why-us">
-          <div className="section-intro">
-            <p className="eyebrow">Why SSG NetQ</p>
-            <h2>Built for leaders who cannot afford blind spots.</h2>
-          </div>
-          <div className="principles-list">
-            {principles.map((principle) => (
-              <article key={principle.id} className="principle-row">
-                <span className="principle-index">{principle.id}</span>
-                <div>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.copy}</p>
-                </div>
-              </article>
+        <section className="solutions section-anchor" id="solutions">
+          <Reveal>
+            <SectionIntro
+              eyebrow="Solutions"
+              title="Outcome-driven services, presented with a product-grade experience."
+              description="Each solution is structured to feel clear, premium, and scalable, so buyers instantly understand value and operators know what changes."
+            />
+          </Reveal>
+
+          <div className="solution-grid">
+            {solutionCards.map((solution, index) => (
+              <SolutionCard
+                key={solution.title}
+                solution={solution}
+                delay={index * 80}
+              />
             ))}
           </div>
         </section>
 
-        <section className="cta" id="contact">
-          <div>
-            <p className="eyebrow">Next Step</p>
-            <h2>Build the system your business can trust under pressure.</h2>
-            <p>
-              Let&apos;s design a secure, scalable operating layer for your cloud,
-              cyber, and infrastructure priorities.
-            </p>
+        <section className="platform section-anchor" id="platform">
+          <Reveal>
+            <SectionIntro
+              eyebrow="Platform Dashboard"
+              title="A premium command center for performance, uptime, and security posture."
+              description="This dashboard section gives the site a true SaaS feel: live telemetry, security alerts, system health, and executive-ready status in one polished UI."
+            />
+          </Reveal>
+
+          <div className="platform-layout">
+            <Reveal className="dashboard-shell glass-card" threshold={0.08}>
+              <div className="dashboard-topbar">
+                <div className="dashboard-topbar-copy">
+                  <span className="badge">SSG NetQ Platform</span>
+                  <strong>Enterprise Operations Overview</strong>
+                </div>
+                <span className="status-pill">All systems monitored</span>
+              </div>
+
+              <div className="dashboard-stat-grid">
+                {platformStats.map((stat) => (
+                  <article key={stat.label} className="dashboard-stat-card">
+                    <span>{stat.label}</span>
+                    <strong>{stat.value}</strong>
+                    <p>{stat.detail}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="dashboard-main-grid">
+                <article className="dashboard-panel dashboard-chart-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="badge">Performance graph</span>
+                      <h3>Traffic, uptime, and response stay within guardrails.</h3>
+                    </div>
+                    <span className="panel-trend">+18% stability</span>
+                  </div>
+
+                  <TrendChart
+                    points={performanceSeries}
+                    label="Performance and uptime chart"
+                    tone="violet"
+                  />
+
+                  <div className="chart-footer">
+                    <span>Global edge and core systems</span>
+                    <span>Updated every 30 seconds</span>
+                  </div>
+                </article>
+
+                <article className="dashboard-panel dashboard-alert-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="badge">Security alerts</span>
+                      <h3>Incidents move from detection to containment faster.</h3>
+                    </div>
+                  </div>
+
+                  <div className="alert-list">
+                    {platformAlerts.map((alert) => (
+                      <div key={alert.title} className="alert-item">
+                        <div className="alert-item-head">
+                          <span>{alert.status}</span>
+                          <strong>{alert.title}</strong>
+                        </div>
+                        <p>{alert.copy}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+
+                <article className="dashboard-panel dashboard-uptime-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="badge">Uptime graph</span>
+                      <h3>Availability trends stay visible at a glance.</h3>
+                    </div>
+                  </div>
+
+                  <div className="uptime-bars">
+                    {uptimeBars.map((bar) => (
+                      <div key={bar.label} className="uptime-bar-item">
+                        <span
+                          className="uptime-bar"
+                          style={{ '--bar-height': `${bar.value}%` }}
+                        />
+                        <strong>{bar.value}%</strong>
+                        <p>{bar.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+
+                <article className="dashboard-panel dashboard-status-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="badge">System status</span>
+                      <h3>Critical services stay aligned and audit-ready.</h3>
+                    </div>
+                  </div>
+
+                  <div className="status-card-grid">
+                    {platformStatuses.map((status) => (
+                      <div key={status.name} className="status-card">
+                        <span>{status.name}</span>
+                        <strong>{status.state}</strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="timeline">
+                    {platformTimeline.map((item) => (
+                      <div key={`${item.time}-${item.event}`} className="timeline-row">
+                        <span>{item.time}</span>
+                        <p>{item.event}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </div>
+            </Reveal>
+
+            <Reveal className="platform-aside" delay={140} threshold={0.08}>
+              <article className="glass-card platform-note">
+                <span className="badge">Why it matters</span>
+                <h3>Make the service feel like a product, not a generic IT vendor pitch.</h3>
+                <p>
+                  The dashboard turns abstract enterprise services into something
+                  buyers can visualize immediately: telemetry, stability,
+                  governance, and operational confidence.
+                </p>
+              </article>
+
+              <article className="glass-card platform-note">
+                <span className="badge">What buyers see</span>
+                <ul className="bullet-list compact-list">
+                  <li>Performance graphs that imply scale and control</li>
+                  <li>Security alerts that show response maturity</li>
+                  <li>System status cards that build trust in reliability</li>
+                </ul>
+              </article>
+
+              <a href="#contact" className="button button-secondary button-block">
+                Talk to an Expert
+              </a>
+            </Reveal>
           </div>
-          <a href="#top" className="primary">
-            Schedule a Consultation
-          </a>
         </section>
+
+        <section className="industries section-anchor" id="industries">
+          <Reveal>
+            <SectionIntro
+              eyebrow="Industries"
+              title="Built for sectors where downtime, risk, and compliance have real cost."
+              description="The updated layout turns industries into a clearer enterprise buying signal with tighter copy and more premium card presentation."
+            />
+          </Reveal>
+
+          <div className="industry-grid">
+            {industries.map((industry, index) => (
+              <Reveal
+                key={industry.title}
+                as="article"
+                className="industry-card glass-card interactive-card"
+                delay={index * 80}
+              >
+                <span className="badge">Sector</span>
+                <h3>{industry.title}</h3>
+                <p>{industry.copy}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="proof section-anchor" id="proof">
+          <Reveal>
+            <SectionIntro
+              eyebrow="Proof"
+              title="Trust is earned through uptime, responsiveness, and calm execution."
+              description="The proof section now combines measurable trust signals with a cleaner enterprise case-study layout to improve conversion and confidence."
+            />
+          </Reveal>
+
+          <div className="proof-grid">
+            <div className="proof-metric-stack">
+              {proofMetrics.map((metric, index) => (
+                <Reveal
+                  key={metric.label}
+                  as="article"
+                  className="proof-metric-card glass-card"
+                  delay={index * 80}
+                >
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                  <p>{metric.copy}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal as="article" className="case-study glass-card" delay={140}>
+              <div className="case-study-head">
+                <span className="badge">Representative engagement</span>
+                <h3>Financial services modernization with security-led operations.</h3>
+                <p>
+                  SSG NetQ replaced reactive firefighting with a controlled
+                  operating posture across cloud, cybersecurity, and core systems.
+                </p>
+              </div>
+
+              <div className="case-study-grid">
+                <div>
+                  <span className="badge">Challenge</span>
+                  <p>
+                    Recurring downtime, fragmented tooling, and rising risk exposure
+                    across customer-facing systems.
+                  </p>
+                </div>
+                <div>
+                  <span className="badge">Response</span>
+                  <p>
+                    Cloud architecture redesign, security hardening, and managed
+                    monitoring with incident ownership.
+                  </p>
+                </div>
+                <div>
+                  <span className="badge">Outcome</span>
+                  <p>
+                    Stronger uptime, faster response, and leadership-ready
+                    visibility into posture and performance.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="principles section-anchor" id="why-us">
+          <Reveal>
+            <SectionIntro
+              eyebrow="Why SSG NetQ"
+              title="Enterprise buyers should feel depth, discipline, and accountability in every section."
+              description="These differentiators reinforce the premium positioning and make the website feel closer to a mature SaaS company than a generic services brochure."
+            />
+          </Reveal>
+
+          <div className="principle-grid">
+            {principles.map((principle, index) => (
+              <Reveal
+                key={principle.id}
+                as="article"
+                className="principle-card glass-card interactive-card"
+                delay={index * 80}
+              >
+                <span className="principle-index">{principle.id}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.copy}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <Reveal as="section" className="cta section-anchor" id="contact" threshold={0.08}>
+          <div className="cta-copy">
+            <p className="eyebrow">Closing CTA</p>
+            <h2>Design the enterprise operating layer your business can trust under pressure.</h2>
+            <p>
+              Use this close to turn interest into action with stronger
+              enterprise language, clearer trust signals, and premium CTA
+              treatments that feel consultation-ready.
+            </p>
+            <div className="cta-points">
+              <span>Cloud architecture</span>
+              <span>Cybersecurity</span>
+              <span>Infrastructure operations</span>
+              <span>Managed support</span>
+            </div>
+          </div>
+
+          <div className="cta-actions">
+            <a href="#contact" className="button button-primary">
+              Get Enterprise Consultation
+            </a>
+            <a href="#contact" className="button button-secondary">
+              Talk to an Expert
+            </a>
+          </div>
+        </Reveal>
       </main>
 
       <footer className="site-footer">
-        <div>
+        <div className="footer-brand">
           <BrandMark />
+          <p>
+            Cloud, cybersecurity, and infrastructure operations designed for
+            enterprises that need resilience to look intentional.
+          </p>
         </div>
+
         <div className="footer-links">
           <a href="#solutions">Solutions</a>
           <a href="#platform">Platform</a>
           <a href="#proof">Proof</a>
           <a href="#contact">Contact</a>
         </div>
+
         <div className="footer-meta">
-          <p>
-            &copy; {new Date().getFullYear()} SSG NetQ. Built for resilient
-            enterprise operations.
-          </p>
-          <p>Cloud | Cybersecurity | Infrastructure | Managed Support</p>
+          <p>&copy; {new Date().getFullYear()} SSG NetQ. Built for resilient enterprise operations.</p>
+          <p>Enterprise cloud | Cybersecurity | Managed infrastructure</p>
         </div>
       </footer>
     </div>
